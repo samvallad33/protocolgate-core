@@ -25,8 +25,8 @@ STUB_RESPONSE = {
         "memory_id": "aaaa1111-2222-3333-4444-555566667777",
         "trust_score": 0.74,
         "date": "2026-03-02T12:00:00+00:00",
-        "answer_preview": "Quantstamp audit: daily fiat mint cap is 100M USD; raising it requires a new audit sign-off.",
-        "source": "quantstamp-dreusd-2026-03.pdf",
+        "answer_preview": "External audit: daily fiat mint cap is 100M USD; raising it requires a new audit sign-off.",
+        "source": "external-audit-2026-03.pdf",
     },
     "evidence": [
         {
@@ -59,13 +59,13 @@ def test_stubbed_response_parses_into_trust_filtered_evidence() -> None:
     # recommended + one supporting item above the trust floor; the 0.12 item is dropped
     assert len(result.evidence) == 2
     assert result.evidence[0].role == "recommended"
-    assert result.evidence[0].source == "quantstamp-dreusd-2026-03.pdf"
+    assert result.evidence[0].source == "external-audit-2026-03.pdf"
     assert result.evidence[1].trust == 0.61
 
     line = result.evidence[0].render_line()
     assert "trust=0.74" in line
     assert "aaaa1111" in line
-    assert "source=quantstamp-dreusd-2026-03.pdf" in line
+    assert "source=external-audit-2026-03.pdf" in line
 
 
 def test_query_degrades_to_empty_when_server_down() -> None:
