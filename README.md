@@ -35,6 +35,15 @@ uv run protocolgate validate examples/protocolgate.proposal-intent.yaml
 uv run protocolgate export-input examples/protocolgate.valid.yaml
 ```
 
+For the shortest public walkthrough, run the moneyshot demo:
+
+```bash
+chmod +x demo/moneyshot.sh
+./demo/moneyshot.sh
+```
+
+See `docs/MONEYSHOT_DEMO.md` for the recording talk track.
+
 The intentionally unsafe manifest is expected to fail and emit findings:
 
 ```bash
